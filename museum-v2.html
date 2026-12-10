@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Музей «Курская битва»</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe2;--ink:#18211b;--card:#fffaf0;--mute:#4d5a50;--dark:#18211b;--acc:#e4572e;--y:#f2b134}
+@media(prefers-color-scheme:dark){:root{--bg:#121813;--ink:#f4efe2;--card:#1c261e;--mute:#aab5ac}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Unbounded,system-ui,sans-serif;line-height:1.1}
+header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#0c110eE6,#0c110e55);backdrop-filter:blur(6px);transition:background .3s}
+header.s{background:#0c110e}
+.bar{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.logo{color:#fff;text-decoration:none;font-weight:900;font-size:17px;margin-right:auto}
+.logo span{color:var(--acc)}
+nav{display:flex;gap:22px}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;transition:color .2s,transform .2s;display:inline-block}
+nav a:hover{color:var(--y);transform:translateY(-3px) rotate(-2deg)}
+nav a.on{color:var(--acc);font-weight:800}
+.hero{min-height:100vh;background:#18211b;color:#fff;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero::before{content:"1943";position:absolute;right:-2vw;top:8vh;font:900 32vw/1 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:2px #ffffff18}
+.hero .in{max-width:1100px;margin:auto;padding:120px 20px 150px;position:relative;width:100%}
+.hero h1{font-size:clamp(34px,7vw,78px);margin:0 0 22px;font-weight:900}
+.hero h1 mark{background:var(--acc);color:#fff;padding:0 .15em;border-radius:6px;display:inline-block;transform:rotate(-2deg)}
+.hero p{max-width:560px;font-size:20px;color:#fff;margin:0 0 30px}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border:3px solid #000;border-radius:14px;box-shadow:5px 5px 0 #000;margin:0 10px 12px 0;transition:.15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 #000}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.btn.w{background:#fff;color:#000}
+.tank{position:absolute;bottom:26px;left:0;width:230px;animation:drive 18s linear infinite}
+@keyframes drive{from{transform:translateX(-260px)}to{transform:translateX(100vw)}}
+.card{display:block;background:var(--card);color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:20px;padding:26px;box-shadow:7px 7px 0 var(--ink);transition:.18s}
+.card:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:11px 11px 0 var(--acc)}
+.card b{font:900 22px Unbounded,sans-serif;display:block;margin-bottom:8px}
+.card span{color:var(--mute)}
+.top{background:#18211b;color:#fff;padding:130px 20px 50px}
+.top h1{max-width:1100px;margin:auto;font-size:clamp(28px,5vw,52px);font-weight:900}
+.top h1::after{content:"";display:block;width:90px;height:8px;background:var(--acc);border-radius:4px;margin-top:16px}
+main{max-width:1100px;margin:auto;padding:40px 20px 70px}
+.pg{display:none}.pg.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:2px dashed #8884}
+.row b{font:900 clamp(22px,3vw,32px) Unbounded,sans-serif;color:var(--acc)}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+details{border:3px solid var(--ink);border-radius:18px;background:var(--card);padding:16px 22px;margin-bottom:16px;box-shadow:5px 5px 0 var(--ink)}
+summary{cursor:pointer;font:700 19px Unbounded,sans-serif}
+details p{color:var(--mute);margin:12px 0 0}
+.rv{opacity:0;transform:translateY(26px);transition:.6s}.rv.v{opacity:1;transform:none}
+footer{background:#0c110e;color:#c8d0c9;text-align:center;padding:36px 20px;font-size:15px}
+footer a{color:var(--y)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.txt h2{font:900 clamp(22px,3vw,30px) Unbounded,sans-serif;margin:42px 0 14px}.txt>p{max-width:800px}
+.tank{width:290px}.tank .bob{animation:bob .5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(1.5px)}}
+.trk{animation:tr .9s linear infinite}@keyframes tr{to{stroke-dashoffset:-100}}
+.sp{transform-box:fill-box;transform-origin:center;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.menu{max-width:1100px;margin:auto;padding:50px 20px 80px}
+.big{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 24px;padding:30px 14px;border-top:3px solid var(--ink);color:var(--ink);text-decoration:none;transition:padding .3s,color .3s}
+.menu .big:last-child{border-bottom:3px solid var(--ink)}
+.big::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s;z-index:-1}
+.menu{isolation:isolate}
+.big:hover{padding-left:34px;color:#fff}.big:hover::before{transform:scaleX(1)}
+.big i{font:700 18px Unbounded,sans-serif;font-style:normal;color:var(--acc);transition:color .3s}.big:hover i{color:#fff}
+.big b{font:900 clamp(26px,6vw,64px)/1 Unbounded,sans-serif}
+.big span{grid-column:2;color:var(--mute);transition:color .3s}.big:hover span{color:#fff}
+.big em{grid-row:1/3;grid-column:3;font:900 clamp(28px,5vw,56px)/1 Unbounded,sans-serif;font-style:normal;transition:transform .3s}.big:hover em{transform:translateX(10px) rotate(-45deg)}
+#bt{display:none;width:46px;height:46px;background:var(--acc);border:3px solid #000;border-radius:12px;box-shadow:3px 3px 0 #000;position:relative;cursor:pointer;transition:.15s}
+#bt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+#bt i{position:absolute;left:10px;right:10px;height:3px;background:#fff;border-radius:2px;transition:transform .35s cubic-bezier(.7,0,.3,1),opacity .2s,top .35s}
+#bt i:nth-child(1){top:12px}#bt i:nth-child(2){top:20px}#bt i:nth-child(3){top:28px}
+#bt.x i:nth-child(1){top:20px;transform:rotate(45deg)}
+#bt.x i:nth-child(2){opacity:0;transform:scaleX(0)}
+#bt.x i:nth-child(3){top:20px;transform:rotate(-45deg)}
+@media(max-width:780px){#bt{display:block}
+nav{display:flex;position:absolute;top:100%;left:0;right:0;background:#0c110e;flex-direction:column;padding:6px 20px 22px;gap:4px;visibility:hidden;opacity:0;transform:translateY(-14px);clip-path:inset(0 0 100% 0);transition:opacity .3s,transform .35s,clip-path .4s,visibility 0s .4s}
+nav.open{visibility:visible;opacity:1;transform:none;clip-path:inset(0);transition:opacity .3s,transform .35s,clip-path .4s}
+nav a{font:800 24px Unbounded,sans-serif;padding:10px 0;border-bottom:2px dashed #ffffff25;opacity:0;transform:translateX(-30px);transition:opacity .35s,transform .4s,color .2s}
+nav.open a{opacity:1;transform:none}
+nav.open a:nth-child(1){transition-delay:.05s}nav.open a:nth-child(2){transition-delay:.1s}nav.open a:nth-child(3){transition-delay:.15s}nav.open a:nth-child(4){transition-delay:.2s}nav.open a:nth-child(5){transition-delay:.25s}
+nav a:hover{transform:none}}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin:26px 0;align-items:start}
+.gal figure{margin:0}.gal img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);cursor:zoom-in;transition:.2s}
+.gal figure:hover img{transform:translate(-3px,-3px) rotate(-.8deg);box-shadow:10px 10px 0 var(--acc)}
+.gal.one{grid-template-columns:minmax(0,560px)}
+figcaption,.cap{font-size:15px;color:var(--mute);margin-top:12px}
+#lb{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:100;opacity:0;visibility:hidden;transition:.3s;cursor:zoom-out;padding:20px}
+#lb.on{opacity:1;visibility:visible}#lb img{max-width:100%;max-height:100%;border:3px solid #fff;border-radius:14px;transform:scale(.92);transition:.3s}#lb.on img{transform:none}
+</style>
+</head>
+<body>
+<header id="h"><div class="bar">
+<a class="logo" href="#home">КУРСКАЯ<span>БИТВА</span></a>
+<button id="bt" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav id="nv"><a href="#home">Главная</a><a href="#history">История</a><a href="#expo">Экспозиция</a><a href="#prokhorovka">Прохоровка</a><a href="#melnikov">Мельников</a></nav>
+</div></header>
+
+<section class="pg" data-p="home">
+<div class="hero"><div class="in">
+<h1>Музей <mark>«Курская битва»</mark></h1>
+<p>Школьный музей имени Героя Советского Союза А. В. Мельникова. Лицей «Созвездие» № 131, Самара.</p>
+<a class="btn" href="#expo">Зайти в музей</a><a class="btn w" href="#melnikov">Наш герой</a>
+</div>
+<svg class="tank" viewBox="0 0 300 125"><rect x="16" y="84" width="270" height="31" rx="15.5" fill="none" stroke="#070a08" stroke-width="7" stroke-dasharray="7 3" class="trk"/><g id="wh"></g>
+<g class="bob"><path d="M20 79L26 58L232 53L287 81Z" fill="#4a6a4e" stroke="#2a3d2d" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="78" width="274" height="6" rx="3" fill="#3a5340"/><path d="M232 53L287 81" stroke="#35503a" stroke-width="2"/><rect x="52" y="63" width="14" height="10" rx="2" fill="#3a5340"/><rect x="70" y="63" width="14" height="10" rx="2" fill="#3a5340"/><rect x="34" y="57" width="46" height="4" fill="#3a5340"/><rect x="98" y="58" width="2" height="0"/>
+<path d="M120 53L130 32L160 25L188 29L198 41L206 53Z" fill="#5b8260" stroke="#2a3d2d" stroke-width="2" stroke-linejoin="round"/><rect x="138" y="20" width="20" height="6" rx="3" fill="#35503a"/><path d="M130 24L118 4" stroke="#070a08" stroke-width="1.2"/><rect x="196" y="32" width="12" height="13" rx="3" fill="#35503a"/><rect x="206" y="36" width="76" height="5" rx="2.5" fill="#3a5340"/><text x="161" y="48" font-size="14" fill="#e4572e" text-anchor="middle">★</text></g></svg>
+</div>
+<div class="menu">
+<a class="big" href="#expo"><i>01</i><b>Экспозиция</b><span>6 отделов: от начала войны до Победы</span><em>→</em></a>
+<a class="big" href="#history"><i>02</i><b>История музея</b><span>С 1999 года до сегодня</span><em>→</em></a>
+<a class="big" href="#prokhorovka"><i>03</i><b>Прохоровка</b><span>Диорама танкового сражения</span><em>→</em></a>
+</div></section>
+
+<section class="pg" data-p="history"><div class="top"><h1>История музея</h1></div><main class="txt"><p>На этой странице мы расскажем об основных событиях, произошедших с нашим музеем с начала его появления.</p>
+<h2>Открытие музея</h2>
+<p>Музей боевой славы «Курская битва» был открыт 5 мая 1999 года по инициативе Самарского областного комитета ветеранов войны и военной службы. В этот же день состоялась его паспортизация.</p>
+<p>27 марта 2002 года музею было присвоено имя Героя Советского Союза Анатолия Васильевича Мельникова.</p>
+<p>На протяжении своей истории музей развивался благодаря взаимодействию педагогов, учащихся, ветеранов и общественных организаций. Важным направлением его деятельности стала поисково-краеведческая работа, направленная на изучение судеб участников Великой Отечественной войны и сохранение исторических материалов.</p>
+<p>В разные годы музейные активисты участвовали в поездках по городам, связанным с событиями войны, в том числе в Курск, Белгород, Орёл, Черкассы, Минск, Брест и Санкт-Петербург.</p>
+<p>Летом 2018 года была проведена реконструкция музея. Обновились выставочные стенды, появились новые витрины, были дополнены документальные и фотографические материалы.</p>
+<p>Сегодня музей продолжает работать как образовательное пространство лицея, объединяя экскурсионную, исследовательскую, краеведческую и просветительскую деятельность.</p>
+<h2>Музей в цифрах</h2><div class="row rv"><b>5 мая 1999</b><div>дата открытия музея</div></div><div class="row rv"><b>27 марта 2002</b><div>присвоение имени Героя Советского Союза А. В. Мельникова</div></div><div class="row rv"><b>6</b><div>основных тематических отделов</div></div><div class="row rv"><b>15</b><div>тематических направлений экспозиции</div></div><div class="row rv"><b>1400+</b><div>экспонатов — по опубликованным сведениям лицея</div></div><div class="row rv"><b>114</b><div>экскурсий проведено за 2022–2023 и 2023–2024 учебные годы</div></div>
+<h2>Историческая деятельность музея</h2>
+<p>Так как исследованиями музея занимались непосредственно учителя и дети, первые годы создания музея проходили живо. Ради уточнения информации и пополнения фонда музея в 2010 году ученики с руководителем музея отправились в Черкассы. До этого музей участвовал в многочисленных акциях и проектах.</p><div class="gal n one"><figure><img src="img/cherkassy.jpg" alt="Поездка в г. Черкассы" loading="lazy"><figcaption>Поездка в г. Черкассы</figcaption></figure></div>
+<p>В 2023–2024 учебном году проводились экскурсии для учащихся лицея и других образовательных организаций. 4 мая 2023 года активисты музея участвовали в передвижной выставке в парке Победы. В 2024–2025 учебном году продолжались экскурсионная работа, выставки и уроки мужества. Выездная выставка особенно интересна тем, что знакомит с музейными материалами людей за пределами лицея. В музее до сих пор проходят многочисленные выставки как для соседних школ, так и для обучающихся младших классов.</p></main></section>
+
+<section class="pg" data-p="expo"><div class="top"><h1>Экспозиция</h1></div><main class="txt"><p>Экспозиция музея построена по историко-хронологическому принципу и объединяет шесть основных отделов. Первый отдел посвящён событиям Второй мировой и Великой Отечественной войн с сентября 1939 года до лета 1943 года. Второй отдел знакомит посетителей с подготовкой, ходом и итогами Курской битвы: здесь находятся исторические карты и диорама Прохоровского сражения. Третий отдел посвящён участникам Курской битвы, Героям Советского Союза, кавалерам ордена Славы и нашим землякам. Четвёртый отдел рассказывает о завершающем периоде Великой Отечественной войны, освобождении оккупированных территорий, взятии Берлина и окончании Второй мировой войны. Пятый отдел «Реликвии и награды» хранит ордена и медали, газетные вырезки и форму солдат. Шестой отдел «Полка памяти» собрал книги о Курской битве и Прохоровском поле.</p>
+<p>Такая организация экспозиции позволяет посетителям проследить развитие исторических событий, познакомиться с судьбами их участников и понять значение Курской битвы в истории нашей страны.</p>
+<h2>Залы музея</h2><div class="gal"><figure><img src="img/hall-1.jpg" alt="Отдел 1. Начало Великой Отечественной войны" loading="lazy"><figcaption>Отдел 1. Начало Великой Отечественной войны</figcaption></figure><figure><img src="img/hall-kb.jpg" alt="Отдел 2. Курская битва" loading="lazy"><figcaption>Отдел 2. Курская битва</figcaption></figure><figure><img src="img/hall-34a.jpg" alt="Отделы 3 и 4" loading="lazy"><figcaption>Отделы 3 и 4</figcaption></figure><figure><img src="img/hall-34b.jpg" alt="Отделы 3 и 4" loading="lazy"><figcaption>Отделы 3 и 4</figcaption></figure><figure><img src="img/hall-6.jpg" alt="Отдел 6" loading="lazy"><figcaption>Отдел 6. Полка памяти</figcaption></figure></div><h2>Музейный фонд</h2>
+<p>Музейные фонды являются основой исследовательской и экскурсионной деятельности. Согласно опубликованным сведениям лицея, коллекция музея насчитывает более 1400 предметов. В составе основного фонда числится 302 музейных предмета, в составе научно-вспомогательного — 1100.</p>
+<p>Основной фонд объединяет музейные предметы, обладающие самостоятельной исторической и культурной ценностью. Научно-вспомогательные материалы помогают раскрывать содержание экспозиции: объяснять исторические события, дополнять сведения о людях и устанавливать связи между отдельными экспонатами. Особый интерес представляют награды, фотографии участников войны, документы и материалы, позволяющие изучать историю через судьбы конкретных людей.</p>
+<p>Музейные предметы используются при подготовке экскурсий, проведении уроков истории, создании выставок и выполнении исследовательских работ учащихся. Сохранение музейных фондов предполагает не только бережное отношение к экспонатам, но и изучение их происхождения, документирование истории каждого предмета и передачу полученных знаний следующим поколениям.</p>
+<div class="gal"><figure><img src="img/fond-1.jpg" alt="" loading="lazy"></figure><figure><img src="img/fond-2.jpg" alt="" loading="lazy"></figure><figure><img src="img/fond-3.jpg" alt="" loading="lazy"></figure><figure><img src="img/fond-4.jpg" alt="" loading="lazy"></figure><figure><img src="img/fond-5.jpg" alt="" loading="lazy"></figure></div><p class="cap">Отдел 5. Реликвии и награды</p><h2>Тематические страницы экспозиции</h2><details open><summary>Начало Великой Отечественной войны</summary><p>Знакомство с историей Великой Отечественной войны в нашем музее начинается с событий, предшествовавших Курской битве. Этот тематический раздел помогает посетителям понять причины и обстоятельства начала войны, а также представить историческую обстановку первой половины XX века.</p><p>1 сентября 1939 года нападением Германии на Польшу началась Вторая мировая война. В последующие годы боевые действия охватили значительную часть Европы.</p><p>22 июня 1941 года Германия и её союзники напали на Советский Союз. Началась Великая Отечественная война, продолжавшаяся почти четыре года.</p><p>В первые месяцы войны Красная армия столкнулась с тяжёлыми испытаниями. Миллионы людей были вынуждены покинуть свои дома, многие предприятия эвакуировались в восточные районы страны, а экономика перестраивалась на военные нужды.</p><p>Документальные материалы первого отдела нашего музея позволяют проследить развитие событий начального периода войны и понять, какой путь предстояло пройти советскому народу до победы на Курской дуге. При знакомстве с экспозицией важно обратить внимание не только на даты и события, но и на то, как война изменила повседневную жизнь людей.</p></details><details><summary>Первый этап Великой Отечественной войны</summary><p>Первый этап Великой Отечественной войны продолжался с июня 1941 года до ноября 1942 года. Он стал временем тяжёлых оборонительных сражений и постепенного укрепления возможностей Красной армии.</p><p>Одним из важнейших событий этого периода стала битва за Москву. 5–6 декабря 1941 года советские войска начали контрнаступление, в результате которого германские войска были отброшены от столицы. Победа под Москвой показала возможность успешного противодействия германской армии.</p><p>Летом 1942 года основные усилия германского командования были направлены на южное направление. Особое значение приобрели районы Дона, Волги и Кавказа. Началась Сталинградская битва, ставшая одним из наиболее значимых сражений Великой Отечественной войны.</p><p>Материалы нашего музея помогают проследить последовательность этих событий и понять, почему успех на Курской дуге стал возможен благодаря опыту, накопленному Красной армией в предыдущих сражениях. Изучение этого раздела позволяет рассматривать Курскую битву не как отдельное событие, а как часть общего исторического процесса.</p></details><details><summary>Коренной перелом в войне</summary><p>Коренным переломом называют период Великой Отечественной войны, в течение которого стратегическая инициатива перешла от германского командования к Красной армии. Начало коренного перелома связано с контрнаступлением советских войск под Сталинградом 19 ноября 1942 года.</p><p>2 февраля 1943 года Сталинградская битва завершилась победой Красной армии. Однако германское командование ещё сохраняло значительные силы и рассчитывало восстановить инициативу. Летом 1943 года решающее противостояние развернулось в районе Курского выступа.</p><p>Курская битва, продолжавшаяся с 5 июля по 23 августа 1943 года, стала важнейшим этапом завершения коренного перелома. После неё Красная армия продолжила широкомасштабное наступление.</p><p>В нашем музее история коренного перелома раскрывается через материалы о крупнейших сражениях войны и отдельный комплекс экспозиции, посвящённый Курской битве. Сопоставление музейных материалов позволяет увидеть взаимосвязь между победами под Сталинградом, Курском и последующим освобождением оккупированных территорий.</p></details><details><summary>Советская разведка накануне Курской битвы</summary><p>Успех военных операций зависит не только от численности войск и вооружения, но и от своевременного получения достоверной информации.</p><p>Весной 1943 года советское командование получало сведения о подготовке германского наступления в районе Курского выступа. Информация поступала из различных разведывательных источников. Полученные сведения позволили лучше оценить намерения противника и подготовиться к предстоящему сражению.</p><p>Советское командование приняло решение встретить наступление противника на заранее подготовленных оборонительных рубежах, а затем перейти к контрнаступлению. Подготовка включала инженерное оборудование местности, накопление резервов, обеспечение войск необходимыми ресурсами и организацию взаимодействия различных соединений.</p><p>Этот тематический раздел нашего музея знакомит посетителей с ролью разведки в подготовке Курской битвы. Он помогает понять, насколько важными для принятия исторических решений являются сбор информации, её проверка и своевременное использование.</p></details><details><summary>Военно-стратегические планы сторон на лето 1943 года</summary><p>К весне 1943 года на советско-германском фронте образовался крупный выступ в районе Курска. Его конфигурация определила характер подготовки обеих сторон к летней кампании.</p><p>Германское командование рассчитывало нанести поражение советским войскам в районе Курского выступа и вернуть утраченную стратегическую инициативу. Советское командование предполагало сначала остановить наступление противника, ослабить его силы в оборонительных боях, а затем перейти к наступательным операциям.</p><p>В экспозиции нашего музея представлены карты, позволяющие сравнить замыслы противоборствующих сторон. Историческая карта помогает понять географию событий, взаимное расположение территорий и значение Курского выступа.</p><p>При изучении данного раздела посетитель может познакомиться с основными условными обозначениями исторических карт, определить расположение Курска, Орла и Белгорода и проследить изменение обстановки в ходе битвы. Работа с картой является важной частью исторического исследования и позволяет воспринимать события не только через текст, но и через их пространственное расположение.</p></details><details><summary>Операция «Цитадель»</summary><p>«Цитадель» — кодовое название германской наступательной операции, с которой началась Курская битва.</p><p>Наступление началось 5 июля 1943 года. Германское командование рассчитывало добиться крупного успеха на Курском выступе. Однако советские войска заранее подготовились к обороне. Красная армия обладала значительными резервами, а подготовленные оборонительные рубежи затрудняли продвижение противника. Германскому командованию не удалось реализовать первоначальный замысел операции.</p><p>В нашем музее этому этапу Курской битвы посвящён отдельный тематический раздел. Представленные в экспозиции картографические материалы позволяют познакомиться с общим замыслом операции и её местом в истории сражения. Значение этого раздела заключается в возможности сопоставить первоначальные планы командования с реальными итогами исторических событий.</p></details></main></section>
+
+<section class="pg" data-p="prokhorovka"><div class="top"><h1>Прохоровское сражение</h1></div><main class="txt"><h2>Переломная битва II Мировой</h2>
+<p>Сражение произошло 12 июля 1943 года на южном фасе Курской дуги в полосе Воронежского фронта, в районе станции Прохоровка на территории совхоза «Октябрьский». Этому сражению между бронетанковыми частями германской и советской армий в ходе оборонительной фазы Курской битвы посвящена диорама «Прохоровское сражение» в музее «Курская битва» Лицея «Созвездие» № 131.</p>
+<p>Непосредственное командование танковыми соединениями во время сражения осуществляли: генерал-лейтенант танковых войск Павел Ротмистров с советской стороны и обергруппенфюрер СС Пауль Хауссер со стороны Германии.</p>
+<p>Диорама представляет собой экспозицию, воссоздающую художественную видимость событий, происходивших возле села Прохоровка.</p><div class="gal n one"><figure><img src="img/diorama.jpg" alt="Диорама «Прохоровское сражение»" loading="lazy"><figcaption>Диорама «Прохоровское сражение»</figcaption></figure></div><p>В полумраке музейного зала, за изогнутым стеклом витрины, застыло время. Это не просто экспонат — это окно в пылающий июль 1943 года, в самое сердце огненной Курской дуги. Диорама встречает зрителя густым, почти осязаемым запахом гари и пороха, который безошибочно дорисовывает воображение.</p><p>Над золотистой, выжженной солнцем степью клубится тяжёлый, смоляной дым. Он смешивается с багровыми отсветами далёких пожарищ, превращая небо в мрачное полотно тревоги. Живописный задник уходит вдаль, где сквозь пелену дыма угадываются силуэты искалеченной техники и бесконечные волны наступающих войск. Кажется, что сама земля стонет под гусеницами сотен машин.</p><p>Но вот передний план оживает в трёх измерениях. Здесь, на изрытой воронками земле, разворачивается драма человеческого мужества. Справа, в неглубоком окопе, укрылись бойцы, их лица скрыты тенью, но в напряжённых позах читается готовность к смертельной схватке. Рядом — изломанные доски блиндажа, рассыпанные гильзы и сухие, обугленные ветви, будто пытающиеся ухватиться за уходящее небо. В центре композиции, на самом краю бруствера, замерла фигура солдата. Его каска скатилась в грязь, а сам он, кажется, навечно слился с родной землёй, став её частью.</p><p>Слева, укрывшись за золотистым ковылем, застыло противотанковое орудие. Его ствол, словно указующий перст, направлен в самую гущу боя. Возле него — фигуры артиллеристов, застывших в вечном напряжении последнего выстрела. А чуть дальше, сквозь высокую траву, уже проступают хищные, угловатые силуэты танков. Их стальные бока, измазанные грязью и копотью, отражают свет пожара. Это Т-34, несущиеся сквозь огонь, — символ несокрушимой силы и отчаянной смелости.</p><p>Стекло витрины, отражая блики музейных ламп, словно напоминает о границе между мирами: миром тишины и миром, где каждое мгновение было подвигом. Диорама не просто иллюстрирует историю — она кричит о ней. В этой выжженной степи, среди дыма и огня, навсегда застыл момент, когда решалась судьба страны, и каждый экспонат здесь — это тихая клятва памяти, которую мы обязаны пронести сквозь годы.</p></main></section>
+
+<section class="pg" data-p="melnikov"><div class="top"><h1>Анатолий Мельников</h1></div><main class="txt"><p>Анатолий Васильевич Мельников — Герой Советского Союза.</p><div class="gal n"><figure><img src="img/mel-1.jpg" alt="" loading="lazy"></figure><figure><img src="img/mel-2.jpg" alt="" loading="lazy"></figure><figure><img src="img/mel-3.jpg" alt="" loading="lazy"></figure></div><p class="cap">Фотографии А. В. Мельникова. Взяты из семейного архива.</p>
+<h2>История</h2>
+<p>Анатолий Васильевич Мельников родился 6 сентября 1922 года в селе Большая Царевщина, на территории современного Красноярского района Самарской области. Происходил он из семьи речников.</p>
+<p>В годы Великой Отечественной войны Мельников получил военную подготовку в танковом училище, служил в танковых войсках, командовал танковой ротой. Он участвовал в Курской битве и освобождении Черкасс.</p>
+<p>Отец Анатолия был капитаном, а мама — домохозяйкой. В 8 лет Мельников пошёл в школу № 42 в городе Куйбышев, затем учился в школе № 28. В 1939 году он поступил в Куйбышевский речной техникум на судоводительское отделение, решил идти по стопам отца.</p>
+<p>В 1941 году Фрунзенский райвоенкомат направляет его на учёбу в Борисовское автобронетанковое училище БССР. В связи с нападением фашистской Германии на СССР училище переехало в Горьковскую область, где Мельников и закончил его в 1942 году. В октябре его направили в Нижний Тагил за получением техники. В ноябре Анатолий Васильевич участвовал в обороне Москвы. После разгрома немецких войск под Москвой его часть была направлена на Воронежский, а далее на Степной и 2-й Украинский фронт. Участвовал в освобождении таких городов, как Кантемировка, Чугуев, Боренков, Изюм, Харьков, Прохоровка под Курском и Черкассы.</p>
+<h2>Сражение под Черкассами</h2>
+<p>Рота танков Т-34 и пехотный батальон заняли круговую оборону в тополиной роще по южной окраине Черкасс. Штурмовой группе было приказано скрытно выйти на южную окраину города, а затем после артподготовки завязать бой, обеспечив тем самым успешное продвижение основной массы наступающих частей. Сигнал был давно дан, но над лесом стояла тишина. Немецкие войска потеснили Красную армию, из-за чего штурм города пришлось отложить.</p>
+<p>Подошла батальонная разведка, доложив, что совсем рядом расположилась батарея фашистских шестиствольных миномётов. Приближался рассвет. Мельников принимает решение начать бой. Рота вылетела на батарею противника, не давая опомниться часовым. Штурмовая рота держалась почти сутки. К концу дня в её распоряжении оставалась лишь одна боевая машина, один станковый пулемёт и несколько автоматов с полупустыми дисками.</p>
+<p>За этот бой он был представлен к званию Героя Советского Союза.</p>
+<h2>Послевоенная жизнь</h2>
+<p>Через два года после окончания войны Анатолий Васильевич закончил Куйбышевский речной техникум и более четверти века работал в нём преподавателем. Умер Анатолий Васильевич в 2002 году.</p>
+<p>Анатолий Васильевич Мельников — наш земляк, Герой Советского Союза. Музей боевой славы «Курская битва» лицея «Созвездие» № 131 носит имя Героя Советского Союза Анатолия Васильевича Мельникова.</p>
+<p>Одним из важнейших эпизодов его боевого пути стали события декабря 1943 года, связанные с освобождением города Черкассы. За проявленные мужество и героизм он был удостоен звания Героя Советского Союза. После войны жизнь Анатолия Васильевича была связана с Самарой. 27 марта 2002 года его имя было присвоено нашему школьному музею.</p>
+<p>В музейной экспозиции расположен стенд «Наш земляк — Герой», посвящённый биографии Мельникова. Представленные фотографии и биографические материалы позволяют посетителям познакомиться с личностью человека, имя которого носит музей. Изучение его жизненного пути является важным направлением краеведческой и исследовательской работы.</p></main></section>
+
+<div id="lb"><img alt=""></div>
+<footer>Музей боевой славы «Курская битва» им. А. В. Мельникова<br>МБОУ Лицей «Созвездие» № 131, г. о. Самара · <a href="#home">На главную</a></footer>
+
+<script>
+const W=(x,r)=>`<g transform="translate(${x} 99)"><circle r="${r}" fill="#25312a" stroke="#070a08" stroke-width="3"/><g class="sp"><circle r="${r-5}" fill="none" stroke="#4a6a4e" stroke-width="2"/><path d="M-${r-5} 0H${r-5}M0-${r-5}V${r-5}M-6-6L6 6M-6 6L6-6" stroke="#4a6a4e" stroke-width="2"/></g><circle r="3" fill="#070a08"/></g>`;
+wh.innerHTML=[[34,12],[70,14],[108,14],[146,14],[184,14],[222,14],[262,12]].map(a=>W(...a)).join("");
+const ps=[...document.querySelectorAll('.pg')],ls=[...document.querySelectorAll('nav a')],h=document.getElementById('h');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.15});
+function go(){const k=(location.hash||'#home').slice(1),t=ps.find(p=>p.dataset.p===k)||ps[0];
+ps.forEach(p=>p.classList.toggle('on',p===t));ls.forEach(a=>a.classList.toggle('on',a.hash==='#'+t.dataset.p));
+nv.classList.remove('open');bt.classList.remove('x');scrollTo(0,0);t.querySelectorAll('.rv').forEach(e=>io.observe(e))}
+addEventListener('hashchange',go);go();
+addEventListener('scroll',()=>h.classList.toggle('s',scrollY>40));
+bt.onclick=()=>{const o=nv.classList.toggle('open');bt.classList.toggle('x',o);bt.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{const i=e.target.closest('.gal img');if(i){lb.firstChild.src=i.src;lb.classList.add('on')}else if(lb.contains(e.target))lb.classList.remove('on')});addEventListener('keydown',e=>e.key==='Escape'&&lb.classList.remove('on'));
+</script>
+</body>
+</html>
