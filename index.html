@@ -47,9 +47,20 @@ main{max-width:1100px;margin:auto;padding:40px 20px 70px}
 .row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:2px dashed #8884}
 .row b{font:900 clamp(22px,3vw,32px) Unbounded,sans-serif;color:var(--acc)}
 @media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
-details{border:3px solid var(--ink);border-radius:18px;background:var(--card);padding:16px 22px;margin-bottom:16px;box-shadow:5px 5px 0 var(--ink)}
-summary{cursor:pointer;font:700 19px Unbounded,sans-serif}
+details{border:3px solid var(--ink);border-radius:18px;background:var(--card);padding:16px 22px;margin-bottom:16px;box-shadow:5px 5px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+details:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+details.opn{box-shadow:7px 7px 0 var(--acc)}details.opn:hover{box-shadow:9px 9px 0 var(--acc)}
+summary{cursor:pointer;font:700 19px Unbounded,sans-serif;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--acc);border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg);transition:transform .35s cubic-bezier(.5,0,.2,1.4)}
+details.opn summary::after{transform:translateY(3px) rotate(225deg)}
+summary:focus-visible{outline:3px solid var(--y);outline-offset:6px;border-radius:8px}
 details p{color:var(--mute);margin:12px 0 0}
+details.opn p{animation:pin .45s both}
+details.opn p:nth-of-type(2){animation-delay:.06s}details.opn p:nth-of-type(3){animation-delay:.12s}details.opn p:nth-of-type(4){animation-delay:.18s}details.opn p:nth-of-type(5){animation-delay:.24s}
+@keyframes pin{from{opacity:0;transform:translateY(-10px)}}
+.pg.on details{animation:in .6s both}
+.pg.on details:nth-of-type(2){animation-delay:.07s}.pg.on details:nth-of-type(3){animation-delay:.14s}.pg.on details:nth-of-type(4){animation-delay:.21s}.pg.on details:nth-of-type(5){animation-delay:.28s}.pg.on details:nth-of-type(6){animation-delay:.35s}
 .rv{opacity:0;transform:translateY(26px);transition:.6s}.rv.v{opacity:1;transform:none}
 footer{background:#0c110e;color:#c8d0c9;text-align:center;padding:36px 20px;font-size:15px}
 footer a{color:var(--y)}
@@ -171,6 +182,26 @@ addEventListener('hashchange',go);go();
 addEventListener('scroll',()=>h.classList.toggle('s',scrollY>40));
 bt.onclick=()=>{const o=nv.classList.toggle('open');bt.classList.toggle('x',o);bt.setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{const i=e.target.closest('.gal img');if(i){lb.firstChild.src=i.src;lb.classList.add('on')}else if(lb.contains(e.target))lb.classList.remove('on')});addEventListener('keydown',e=>e.key==='Escape'&&lb.classList.remove('on'));
+
+/* плавное раскрытие блоков «Тематические страницы экспозиции» */
+document.querySelectorAll('details').forEach(d=>{
+const sm=d.querySelector('summary');let an=null;
+d.classList.toggle('opn',d.open);
+const dur=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?0:380;
+sm.addEventListener('click',e=>{
+e.preventDefault();
+const open=!d.classList.contains('opn');
+const from=d.offsetHeight;
+if(an)an.cancel();
+d.classList.toggle('opn',open);
+if(open)d.open=true;
+const cs=getComputedStyle(d),extra=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((a,k)=>a+parseFloat(cs[k]),0);
+d.style.overflow='hidden';
+const to=open?d.scrollHeight+(parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth)):sm.offsetHeight+extra;
+an=d.animate({height:[from+'px',to+'px']},{duration:dur(),easing:'cubic-bezier(.4,0,.2,1)'});
+an.onfinish=an.oncancel=()=>{if(!open)d.open=false;d.style.overflow='';an=null};
+});
+});
 </script>
 </body>
 </html>
